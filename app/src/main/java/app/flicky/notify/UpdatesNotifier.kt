@@ -41,7 +41,10 @@ class UpdatesNotifier(
                 preferredRepo = PreferredRepo.fromIndex(state.preferredRepo),
                 ignoreUnstable = state.ignoreUnstable
             )
-            val count = snapshot.updates.size
+            val confirmations = UpdateNotifications.activeConfirmationIds(context)
+            val count = snapshot.updates.count { app ->
+                UpdateNotifications.notificationIdFor(app.packageName) !in confirmations
+            }
             if (count > 0) {
                 UpdateNotifications.notifyUpdatesAvailable(context, count)
             } else {
