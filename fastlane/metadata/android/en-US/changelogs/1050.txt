@@ -1,0 +1,2 @@
+- Waiting in Queue fix cont.
+- do not reshow updatable apps count in notifs

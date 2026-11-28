@@ -1,3 +1,9 @@
+## v4.6.4
+
+- Waiting in Queue fix cont.
+- do not reshow updatable apps count in notifs
+
+
 ## v4.6.3
 
 - Fix "waiting in queue" issue
