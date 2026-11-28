@@ -34,6 +34,8 @@ object SessionInstallBus {
         publish(InstallEvent(sessionId, resultCode, message, other))
     }
 
+    fun activeSessionIds(): Set<Int> = flows.keys.toSet()
+
     fun release(sessionId: Int) {
         flows.remove(sessionId)
     }

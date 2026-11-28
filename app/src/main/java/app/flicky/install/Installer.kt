@@ -36,6 +36,7 @@ import app.flicky.helper.DebugLog
 import app.flicky.notify.UpdateNotifications
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
@@ -66,6 +67,12 @@ private data class InstallSessionResult(
     val deferred: Boolean = false
 )
 
+private data class CommittedSession(
+    val sessionId: Int,
+    val session: PackageInstaller.Session,
+    val events: SharedFlow<InstallEvent>
+)
+
 class Installer(
     private val context: Context,
     private val settings: SettingsRepository,
@@ -91,6 +98,8 @@ class Installer(
     private val activeProcs = ConcurrentHashMap<String, Process>()
     private val downloadPermits = Semaphore(DOWNLOAD_PARALLELISM)
     private val commitMutex = Mutex()
+    private val packageInstallLocks = ConcurrentHashMap<String, Mutex>()
+    private val deferredSessions = ConcurrentHashMap<String, Int>()
     private val sessionsCleaned = AtomicBoolean(false)
 
     private val _tasks = MutableStateFlow<Map<String, TaskStage>>(emptyMap())
@@ -170,6 +179,9 @@ class Installer(
             }
         }
         emitStage(packageName, TaskStage.Cancelled)
+        deferredSessions.remove(packageName)?.let { sessionId ->
+            SessionInstallBus.publish(sessionId, PackageInstaller.STATUS_FAILURE_ABORTED)
+        }
     }
 
     private fun clearCancel(packageName: String) { cancelFlags.remove(packageName) }
@@ -189,7 +201,7 @@ class Installer(
                 chosen != null -> resolve(chosen)
                 else -> resolve(app)
             } ?: return false
-            installResolved(req)
+            installSerialized(req)
         } catch (t: Throwable) {
             Log.e("Installer", "Top-level install failed for ${app.packageName}", t)
             emitStage(app.packageName, TaskStage.Finished(false))
@@ -200,7 +212,7 @@ class Installer(
     suspend fun install(variant: AppVariant): Boolean {
         return try {
             val req = resolve(variant) ?: return false
-            installResolved(req)
+            installSerialized(req)
         } catch (t: Throwable) {
             Log.e("Installer", "Top-level variant install failed for ${variant.packageName}", t)
             emitStage(variant.packageName, TaskStage.Finished(false))
@@ -270,6 +282,11 @@ class Installer(
         }
     }
 
+    private suspend fun installSerialized(req: ResolvedApk): Boolean =
+        packageInstallLocks.computeIfAbsent(req.packageName) { Mutex() }.withLock {
+            installResolved(req)
+        }
+
     private suspend fun installResolved(req: ResolvedApk): Boolean = withContext(NonCancellable) {
         val settingsState = settings.settingsFlow.first()
         val primaryMode = settingsState.installerMode
@@ -289,12 +306,7 @@ class Installer(
             if (fallbackMode >= 0 && fallbackMode != primaryMode) add(fallbackMode)
         }
 
-        val queued = commitMutex.isLocked
-        if (queued) emitStage(req.packageName, TaskStage.Queued)
-        val result = commitMutex.withLock {
-            if (queued) emitStage(req.packageName, TaskStage.Installing(0f))
-            attemptModes(modesToTry, file, req.packageName, req.sha256)
-        }
+        val result = attemptModes(modesToTry, file, req.packageName, req.sha256)
 
         if (isCancelled(req.packageName)) {
             emitStage(req.packageName, TaskStage.Cancelled)
@@ -411,11 +423,11 @@ class Installer(
     ): InstallSessionResult {
         return when (mode) {
             0 -> InstallSessionResult(installSystem(file, packageName))
-            1 -> InstallSessionResult(installViaSession(file, packageName, sha256))
+            1 -> installViaSession(file, packageName, sha256)
             2 -> InstallSessionResult(installRootStream(file, packageName))
             3 -> InstallSessionResult(installShizukuStream(file, packageName))
             4 -> InstallSessionResult(installAppManager(file, packageName))
-            5 -> InstallSessionResult(installViaDhizukuSession(file, packageName, sha256))
+            5 -> installViaDhizukuSession(file, packageName, sha256)
             else -> InstallSessionResult(installSystem(file, packageName))
         }
     }
@@ -427,10 +439,10 @@ class Installer(
         file: File,
         packageName: String,
         sha256: String
-    ): Boolean {
+    ): InstallSessionResult {
         if (!sessionCommitSupported) {
             DebugLog.log("Installer", "Session commit unsupported below API 26; using system installer")
-            return installSystem(file, packageName)
+            return InstallSessionResult(installSystem(file, packageName))
         }
         return installSessionFromFile(file, packageName, sha256)
     }
@@ -439,10 +451,10 @@ class Installer(
         file: File,
         packageName: String,
         sha256: String
-    ): Boolean {
+    ): InstallSessionResult {
         if (!sessionCommitSupported) {
             DebugLog.log("Installer", "Dhizuku session unsupported below API 26; using system installer")
-            return installSystem(file, packageName)
+            return InstallSessionResult(installSystem(file, packageName))
         }
         return installDhizukuSessionFromFile(file, packageName, sha256)
     }
@@ -971,7 +983,7 @@ class Installer(
         packageName: String,
         expectedSha256: String = "",
         tweakParams: (PackageInstaller.SessionParams) -> Unit = {}
-    ): Boolean {
+    ): InstallSessionResult {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             !context.packageManager.canRequestPackageInstalls()
         ) {
@@ -979,9 +991,9 @@ class Installer(
                 data = "package:${context.packageName}".toUri()
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-            context.startActivity(i); return false
+            context.startActivity(i); return InstallSessionResult(false)
         }
-        if (expectedSha256.isNotBlank() && !verifySha256File(file, expectedSha256)) return false
+        if (expectedSha256.isNotBlank() && !verifySha256File(file, expectedSha256)) return InstallSessionResult(false)
 
         val pm = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
@@ -1002,29 +1014,29 @@ class Installer(
 
         tweakParams(params)
 
-        val sessionId = try {
-            pm.createSession(params)
-        } catch (e: IllegalStateException) {
-            DebugLog.log("Installer", "createSession failed (${e.message}), cleaning stale sessions and retrying once")
-            var cleaned = 0
-            runCatching { pm.mySessions }.getOrDefault(emptyList()).forEach { info ->
-                if (runCatching { pm.abandonSession(info.sessionId) }.isSuccess) cleaned++
-            }
-            try {
+        val committed = commitMutex.withLock {
+            val sessionId = try {
                 pm.createSession(params)
-            } catch (e2: IllegalStateException) {
-                DebugLog.log("Installer", "createSession still failing after cleaning $cleaned sessions")
-                setError(packageName, "Too many pending installs. Restart Flicky and try again.")
-                return false
+            } catch (e: IllegalStateException) {
+                DebugLog.log("Installer", "createSession failed (${e.message}), cleaning stale sessions and retrying once")
+                var cleaned = 0
+                val inFlight = SessionInstallBus.activeSessionIds()
+                runCatching { pm.mySessions }.getOrDefault(emptyList()).forEach { info ->
+                    if (info.sessionId !in inFlight && runCatching { pm.abandonSession(info.sessionId) }.isSuccess) cleaned++
+                }
+                try {
+                    pm.createSession(params)
+                } catch (e2: IllegalStateException) {
+                    DebugLog.log("Installer", "createSession still failing after cleaning $cleaned sessions")
+                    setError(packageName, "Too many pending installs. Restart Flicky and try again.")
+                    return@withLock null
+                }
             }
-        }
-        val sess = pm.openSession(sessionId)
-        var deferred = false
-        try {
+            val session = pm.openSession(sessionId)
             val total = file.length().coerceAtLeast(1L)
             val writeOk = withContext(Dispatchers.IO) {
                 FileInputStream(file).use { fis ->
-                    sess.openWrite("base.apk", 0, -1).use { out ->
+                    session.openWrite("base.apk", 0, -1).use { out ->
                         val buf = ByteArray(STREAM_BUF)
                         var written = 0L
                         var r = fis.read(buf)
@@ -1038,52 +1050,56 @@ class Installer(
                             emitStage(
                                 packageName,
                                 TaskStage.Installing(
-                                    (written.toFloat() / total.toFloat()).coerceIn(
-                                        0f,
-                                        1f
-                                    )
+                                    (written.toFloat() / total.toFloat()).coerceIn(0f, 1f)
                                 )
                             )
                             r = fis.read(buf)
                         }
-                        sess.fsync(out)
+                        session.fsync(out)
                     }
                 }
                 true
             }
             if (!writeOk || isCancelled(packageName)) {
-                runCatching { sess.abandon() }
+                runCatching { session.abandon() }
                 emitStage(packageName, TaskStage.Cancelled)
-                return false
+                SessionInstallBus.release(sessionId)
+                return@withLock null
             }
-            val bus = SessionInstallBus.events(sessionId)
-
             val intent = Intent(context, InstallResultReceiver::class.java)
             val pendingFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
             else PendingIntent.FLAG_UPDATE_CURRENT
-
             val pending = PendingIntent.getBroadcast(context, sessionId, intent, pendingFlags)
-
+            val events = SessionInstallBus.events(sessionId)
             try {
-                sess.commit(pending.intentSender)
+                session.commit(pending.intentSender)
             } catch (e: Exception) {
                 DebugLog.log("Installer", "Session commit() unexpected error: ${e.message}")
-                runCatching { sess.abandon() }
-                return false
+                runCatching { session.abandon() }
+                SessionInstallBus.release(sessionId)
+                return@withLock null
             }
+            CommittedSession(sessionId, session, events)
+        } ?: return InstallSessionResult(false)
 
+        val sessionId = committed.sessionId
+        val sess = committed.session
+        val bus = committed.events
+        var deferred = false
+        try {
             val evt = withTimeout(180_000) { bus.first() }
 
             if (evt.status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
                 val confirm = evt.confirmIntent ?: run {
                     DebugLog.log("Installer", "User action required but no confirm intent for $packageName")
                     emitStage(packageName, TaskStage.Finished(false))
-                    return false
+                    return InstallSessionResult(false)
                 }
                 emitStage(packageName, TaskStage.NeedsConfirmation(confirm))
                 if (!AppVisibility.isForeground) {
                     deferred = true
+                    deferredSessions[packageName] = sessionId
                     DebugLog.log("Installer", "Deferring confirmation for $packageName (app in background)")
                     val label = runCatching {
                         context.packageManager.getApplicationLabel(
@@ -1097,7 +1113,7 @@ class Installer(
                         }
                         finishDeferred(packageName, sessionId, deferredEvt, confirm)
                     }
-                    return false
+                    return InstallSessionResult(false, deferred = true)
                 }
                 val sent = runCatching {
                     val options = balStartOptions()
@@ -1111,7 +1127,7 @@ class Installer(
                     DebugLog.log("Installer", "Confirmation launch failed for $packageName: ${sent.exceptionOrNull()?.message}")
                     setError(packageName, "Couldn't open the system confirmation dialog.")
                     emitStage(packageName, TaskStage.Finished(false))
-                    return false
+                    return InstallSessionResult(false)
                 }
                 val finalEvt = try {
                     withTimeout(300_000L) {
@@ -1120,46 +1136,46 @@ class Installer(
                 } catch (_: TimeoutCancellationException) {
                     DebugLog.log("Installer", "Timed out waiting for user confirmation for $packageName")
                     emitStage(packageName, TaskStage.Finished(false))
-                    return false
+                    return InstallSessionResult(false)
                 }
                 if (finalEvt.status == PackageInstaller.STATUS_SUCCESS) {
                     clearError(packageName)
                     emitStage(packageName, TaskStage.Finished(true))
-                    return true
+                    return InstallSessionResult(true)
                 }
                 if (finalEvt.status == PackageInstaller.STATUS_FAILURE_ABORTED &&
                     (finalEvt.message?.contains("INSTALL_FAILED_VERIFICATION_FAILURE") == true)
                 ) {
                     DebugLog.log("Installer", "Verification failure for $packageName, trying legacy install")
-                    return installSystem(file, packageName)
+                    return InstallSessionResult(installSystem(file, packageName))
                 }
                 if (isUserCancelled(finalEvt.status)) {
                     emitStage(packageName, TaskStage.Cancelled)
-                    return false
+                    return InstallSessionResult(false, wasCancelledByUser = true)
                 }
                 val msg = friendlyFromPackageInstaller(finalEvt.status, finalEvt.message, finalEvt.otherPackage)
                 setError(packageName, msg)
                 emitStage(packageName, TaskStage.Finished(false))
-                return false
+                return InstallSessionResult(false)
             }
 
             if (evt.status == PackageInstaller.STATUS_FAILURE_ABORTED &&
                 (evt.message?.contains("INSTALL_FAILED_VERIFICATION_FAILURE") == true)
             ) {
                 DebugLog.log("Installer", "Verification failure for $packageName, trying legacy install")
-                return installSystem(file, packageName)
+                return InstallSessionResult(installSystem(file, packageName))
             }
 
             return if (evt.status == PackageInstaller.STATUS_SUCCESS) {
                 clearError(packageName)
-                true
+                InstallSessionResult(true)
             } else if (isUserCancelled(evt.status)) {
                 emitStage(packageName, TaskStage.Cancelled)
-                false
+                InstallSessionResult(false, wasCancelledByUser = true)
             } else {
                 val msg = friendlyFromPackageInstaller(evt.status, evt.message, evt.otherPackage)
                 setError(packageName, msg)
-                false
+                InstallSessionResult(false)
             }
         } finally {
             runCatching { sess.close() }
@@ -1171,7 +1187,7 @@ class Installer(
         file: File,
         packageName: String,
         expectedSha256: String = "",
-    ): Boolean = installSessionFromFileInternal(file, packageName, expectedSha256) { params ->
+    ): InstallSessionResult = installSessionFromFileInternal(file, packageName, expectedSha256) { params ->
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && canDoUnattendedUpdate(packageName)) {
             params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
         }
@@ -1202,8 +1218,9 @@ class Installer(
         evt: InstallEvent?,
         confirm: PendingIntent
     ) {
+        deferredSessions.remove(packageName)
         val current = _tasks.value[packageName]
-        if (current !is TaskStage.NeedsConfirmation || current.intent !== confirm) {
+        if (current !is TaskStage.NeedsConfirmation || current.intent != confirm) {
             runCatching { UpdateNotifications.cancelNeedsConfirmation(context, packageName) }
             SessionInstallBus.release(sessionId)
             return
@@ -1332,12 +1349,12 @@ class Installer(
         file: File,
         packageName: String,
         expectedSha256: String = "",
-    ): Boolean {
+    ): InstallSessionResult {
         val okInit = runCatching { Dhizuku.init(context) }.getOrDefault(false)
         if (!okInit) {
             DebugLog.log("Installer", "Dhizuku not available")
             setError(packageName, context.getString(R.string.dhizuku_not_available))
-            return false
+            return InstallSessionResult(false)
         }
 
         if (!runCatching { Dhizuku.isPermissionGranted() }.getOrDefault(false)) {
@@ -1345,7 +1362,7 @@ class Installer(
             if (!granted) {
                 DebugLog.log("Installer", "Dhizuku permission denied")
                 setError(packageName, context.getString(R.string.dhizuku_permission_denied))
-                return false
+                return InstallSessionResult(false)
             }
         }
 

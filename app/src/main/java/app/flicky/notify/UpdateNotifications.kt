@@ -118,8 +118,8 @@ object UpdateNotifications {
 
     fun activeConfirmationIds(context: Context): Set<Int> {
         val active = runCatching {
-            NotificationManagerCompat.from(context).activeNotifications
-        }.getOrDefault(emptyArray()).map { it.id }.toSet()
+            NotificationManagerCompat.from(context).activeNotifications.toList()
+        }.getOrDefault(emptyList()).map { it.id }.toSet()
         return active - NOTIFICATION_ID - NOTIFICATION_ID_UPDATES_AVAILABLE
     }
 
