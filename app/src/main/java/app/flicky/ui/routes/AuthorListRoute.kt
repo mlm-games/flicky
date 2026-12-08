@@ -50,11 +50,9 @@ fun AuthorListRoute(
                 )
             }
         }
-    ) { padding ->
+    ) {
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
+            modifier = Modifier.fillMaxSize()
         ) {
             when {
                 uiState.isLoading -> {

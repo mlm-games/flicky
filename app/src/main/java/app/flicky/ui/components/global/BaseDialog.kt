@@ -43,7 +43,8 @@ fun MyScreenScaffold(
         Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues),
             color = colorScheme.background
         ) {
             content(paddingValues)
