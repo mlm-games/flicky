@@ -1,0 +1,2 @@
+- Fix tablet top bar under status bar and snackbar covering bottom navigation bar
+- clear duplicate empty space padding

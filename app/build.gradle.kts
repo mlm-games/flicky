@@ -28,8 +28,8 @@ android {
         applicationId = "app.flicky"
         minSdk = 23
         targetSdk = 37
-        versionCode = 1050
-        versionName = "4.6.4"
+        versionCode = 1060
+        versionName = "4.6.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

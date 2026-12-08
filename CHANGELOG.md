@@ -1,3 +1,9 @@
+## v4.6.5
+
+- Fix tablet top bar under status bar and snackbar covering bottom navigation bar
+- clear duplicate empty space padding
+
+
 ## v4.6.4
 
 - Waiting in Queue fix cont.
