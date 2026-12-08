@@ -74,7 +74,7 @@ fun CategoriesScreen(
 
     MyScreenScaffold(
         title = stringResource(R.string.nav_categories),
-    ) { paddingValues ->
+    ) {
         Surface(
             modifier = Modifier
                 .fillMaxSize(),

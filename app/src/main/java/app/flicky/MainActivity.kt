@@ -1,7 +1,6 @@
 package app.flicky
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -11,7 +10,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -151,7 +149,6 @@ class MainActivity : AppCompatActivity() {
         return "$scheme://$host$path"
     }
 
-    @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -292,28 +289,27 @@ class MainActivity : AppCompatActivity() {
                 CompositionLocalProvider(
                     LocalFocusRingEnabled provides settingsState.showFocusRing
                 ) {
-                    Scaffold(
-                        snackbarHost = {
-                            LauncherSnackbarHost(
-                                hostState = snackbarHostState,
-                                manager = snackbarManager
-                            )
-                        }
-                    ) {
-                        if (isTV) {
-                            TvMainScreen(
-                                selectedIndex = selectedIndexForTop(),
-                                contentKey = contentKeyForFocus(),
-                                onSelect = ::switchTab,
-                                content = content
-                            )
-                        } else {
-                            MobileMainScaffold(
-                                selectedIndex = selectedIndexForTop(),
-                                onSelect = ::switchTab,
-                                content = content
-                            )
-                        }
+                    val globalSnackbarHost: @Composable () -> Unit = {
+                        LauncherSnackbarHost(
+                            hostState = snackbarHostState,
+                            manager = snackbarManager
+                        )
+                    }
+                    if (isTV) {
+                        TvMainScreen(
+                            selectedIndex = selectedIndexForTop(),
+                            contentKey = contentKeyForFocus(),
+                            onSelect = ::switchTab,
+                            snackbarHost = globalSnackbarHost,
+                            content = content
+                        )
+                    } else {
+                        MobileMainScaffold(
+                            selectedIndex = selectedIndexForTop(),
+                            onSelect = ::switchTab,
+                            snackbarHost = globalSnackbarHost,
+                            content = content
+                        )
                     }
                 }
             }

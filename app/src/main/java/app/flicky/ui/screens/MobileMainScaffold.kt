@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
@@ -30,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -57,6 +59,7 @@ private val navItems = listOf(
 fun MobileMainScaffold(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
+    snackbarHost: @Composable () -> Unit = {},
     content: @Composable () -> Unit
 ) {
     val settingsRepository: SettingsRepository = koinInject()
@@ -72,64 +75,74 @@ fun MobileMainScaffold(
     val currentBanner = activeBanner?.takeIf { it.id !in dismissedIds }
 
     if (isTablet) {
-        Column(Modifier.fillMaxSize()) {
-            currentBanner?.let { banner ->
-                AlertBanner(
-                    banner = banner,
-                    onDismiss = {
-                        scope.launch {
-                            settingsRepository.dismissAlertBanner(banner.id)
+        Box(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize()) {
+                currentBanner?.let { banner ->
+                    AlertBanner(
+                        banner = banner,
+                        onDismiss = {
+                            scope.launch {
+                                settingsRepository.dismissAlertBanner(banner.id)
+                            }
                         }
-                    }
-                )
-            }
-            Row(Modifier.weight(1f)) {
-                NavigationRail(
-                    modifier = Modifier.fillMaxHeight(),
-                    containerColor =
-                        colorScheme.surfaceContainerLow,
-                    contentColor =
-                        colorScheme.onSurfaceVariant,
-                    header = {
-                        Column(Modifier.padding(12.dp)) {
-                            Icon(
-                                Icons.Default.Shop,
-                                contentDescription = null,
-                                tint =
-                                    colorScheme.primary
-                            )
-                            Text(
-                                stringResource(R.string.app_name),
-                                color =
-                                    colorScheme.onSurface
-                            )
-                        }
-                    }
-                ) {
-                    navItems.forEach { item ->
-                        val label = stringResource(item.labelResId)
-                        NavigationRailItem(
-                            selected = selectedIndex == item.index,
-                            onClick = { onSelect(item.index) },
-                            icon = { Icon(item.icon, contentDescription = label) },
-                            label = { Text(label) },
-                            colors = NavigationRailItemDefaults.colors(
-                                selectedIconColor =
-                                    colorScheme.onPrimaryContainer,
-                                selectedTextColor =
-                                    colorScheme.onPrimaryContainer,
-                                indicatorColor =
-                                    colorScheme.primaryContainer,
-                                unselectedIconColor =
-                                    colorScheme.onSurfaceVariant,
-                                unselectedTextColor =
-                                    colorScheme.onSurfaceVariant
-                            )
-                        )
-                    }
+                    )
                 }
-                VerticalDivider()
-                Box(Modifier.weight(1f)) { content() }
+                Row(Modifier.weight(1f)) {
+                    NavigationRail(
+                        modifier = Modifier.fillMaxHeight(),
+                        containerColor =
+                            colorScheme.surfaceContainerLow,
+                        contentColor =
+                            colorScheme.onSurfaceVariant,
+                        header = {
+                            Column(Modifier.padding(12.dp)) {
+                                Icon(
+                                    Icons.Default.Shop,
+                                    contentDescription = null,
+                                    tint =
+                                        colorScheme.primary
+                                )
+                                Text(
+                                    stringResource(R.string.app_name),
+                                    color =
+                                        colorScheme.onSurface
+                                )
+                            }
+                        }
+                    ) {
+                        navItems.forEach { item ->
+                            val label = stringResource(item.labelResId)
+                            NavigationRailItem(
+                                selected = selectedIndex == item.index,
+                                onClick = { onSelect(item.index) },
+                                icon = { Icon(item.icon, contentDescription = label) },
+                                label = { Text(label) },
+                                colors = NavigationRailItemDefaults.colors(
+                                    selectedIconColor =
+                                        colorScheme.onPrimaryContainer,
+                                    selectedTextColor =
+                                        colorScheme.onPrimaryContainer,
+                                    indicatorColor =
+                                        colorScheme.primaryContainer,
+                                    unselectedIconColor =
+                                        colorScheme.onSurfaceVariant,
+                                    unselectedTextColor =
+                                        colorScheme.onSurfaceVariant
+                                )
+                            )
+                        }
+                    }
+                    VerticalDivider()
+                    Box(Modifier.weight(1f)) { content() }
+                }
+            }
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            ) {
+                snackbarHost()
             }
         }
     } else {
@@ -163,7 +176,8 @@ fun MobileMainScaffold(
                         )
                     }
                 }
-            }
+            },
+            snackbarHost = snackbarHost
         ) { padding ->
             Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
                 currentBanner?.let { banner ->

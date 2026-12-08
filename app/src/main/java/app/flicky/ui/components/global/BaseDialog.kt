@@ -5,7 +5,6 @@ import androidx.compose.material3.*
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.WindowInsets
 
 
 @Composable
@@ -34,8 +33,7 @@ fun MyScreenScaffold(
                         containerColor = colorScheme.surfaceContainerLow,
                         titleContentColor = colorScheme.onSurface
                     ),
-                    actions = actions,
-                    windowInsets = WindowInsets(0)
+                    actions = actions
                 )
             }
         }
