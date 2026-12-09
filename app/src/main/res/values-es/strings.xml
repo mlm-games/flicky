@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Lista de aplicaciones</string>
+    <string name="app_name">Flicky</string>
     <string name="app_description">Cliente F-Droid (No oficial) para TV</string>
     <string name="nav_browse">Explorar</string>
     <string name="nav_categories">Categorías</string>
