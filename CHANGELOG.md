@@ -1,3 +1,8 @@
+## v4.6.6
+
+- No user-facing changes were mentioned since previous release
+
+
 ## v4.6.5
 
 - Fix tablet top bar under status bar and snackbar covering bottom navigation bar
