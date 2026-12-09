@@ -65,7 +65,7 @@ object UpdateNotifications {
             else -> context.getString(R.string.notification_update_failed, failed)
         }
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_stat_flicky)
             .setContentTitle(context.getString(R.string.nav_updates))
             .setContentText(text)
             .setContentIntent(updatesPendingIntent(context))
@@ -86,7 +86,7 @@ object UpdateNotifications {
             count
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_stat_flicky)
             .setContentTitle(context.getString(R.string.notification_updates_available))
             .setContentText(text)
             .setContentIntent(updatesPendingIntent(context))
@@ -98,7 +98,7 @@ object UpdateNotifications {
 
     fun notifyNeedsConfirmation(context: Context, packageName: String, title: String, confirm: PendingIntent) {
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_stat_flicky)
             .setContentTitle(title)
             .setContentText(context.getString(R.string.notification_needs_confirmation))
             .setContentIntent(confirm)
