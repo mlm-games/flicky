@@ -5,7 +5,8 @@ import androidx.room.*
 /**
  * Per-repository configuration stored locally.
  * - Controls enablement, mirror rotation, onion usage, and mirror selection strategy.
- * - Trust options drive how OkHttp clients are built for each repo (HttpsOnly, Pinned, CustomCA).
+ * - Trust options drive how OkHttp clients are built for each repo
+ *   (HttpsOnly, Pinned, CustomCA, SystemPlusCustomCA, InsecureHttp).
  * - downloadBase lets APKs come from a different host (e.g., CDN) than the index.
  */
 @Entity(
@@ -31,10 +32,10 @@ data class RepoConfig(
     val strategy: String = "StickyLastGood",
 
     // Trust options:
-    // HttpsOnly (default), Pinned (CertificatePinner), CustomCA (single or chain PEM)
-    // InsecureHttp (allow HTTP for localhost/LAN repos only)
+    // HttpsOnly (default), Pinned (CertificatePinner), CustomCA (single or chain PEM only)
+    // SystemPlusCustomCA (PEM added to system trust store), InsecureHttp (localhost/LAN only)
     @ColumnInfo(name = "trustMode")
-    val trustMode: String = "HttpsOnly", // HttpsOnly | Pinned | CustomCA | InsecureHttp
+    val trustMode: String = "HttpsOnly", // HttpsOnly | Pinned | CustomCA | InsecureHttp | SystemPlusCustomCA
 
     // Comma/space-separated pins, each like "sha256/BASE64=="
     @ColumnInfo(name = "pins")

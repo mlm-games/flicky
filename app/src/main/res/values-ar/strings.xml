@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">عرض شارات البناء القابل للتكرار من IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">الفشل عند أخطاء الثقة</string>
     <string name="setting_fail_on_trust_errors_desc">تحقق صارم من SSL/TLS</string>
+    <string name="setting_custom_ca_with_system">الثقة في شهادات النظام مع CA مخصص</string>
+    <string name="setting_custom_ca_with_system_desc">الثقة أيضاً في شهادات النظام عندما يستخدم المستودع CA مخصصاً</string>
     <string name="setting_use_proxy">استخدام وكيل</string>
     <string name="setting_use_proxy_desc">توجيه الاتصالات عبر وكيل</string>
     <string name="setting_proxy_url">رابط الوكيل</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">شهادات مثبّتة</string>
     <string name="trust_custom_ca">مرجع توقيع مخصّص</string>
     <string name="trust_insecure_http">السماح بـ HTTP غير الآمن</string>
+    <string name="trust_system_plus_custom_ca">النظام + CA مخصص</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

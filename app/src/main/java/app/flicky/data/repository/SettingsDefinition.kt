@@ -277,6 +277,15 @@ data class AppSettings(
     val failOnTrustErrors: Boolean = false,
 
     @Setting(
+        titleKey = FlickySettingsKeys.SETTING_CUSTOM_CA_WITH_SYSTEM,
+        description = "Also trust system CAs when a repository uses a custom CA",
+        descriptionKey = FlickySettingsKeys.SETTING_CUSTOM_CA_WITH_SYSTEM_DESCRIPTION,
+        category = Sync::class,
+        type = Toggle::class
+    )
+    val customCaWithSystem: Boolean = false,
+
+    @Setting(
         titleKey = FlickySettingsKeys.SETTING_USE_PROXY,
         description = "Route connections through a proxy",
         descriptionKey = FlickySettingsKeys.SETTING_USE_PROXY_DESCRIPTION,

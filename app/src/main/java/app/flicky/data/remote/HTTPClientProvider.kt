@@ -90,6 +90,7 @@ class DbHttpClientProvider(
         val trustMode: String,
         val pins: String,
         val caPem: String,
+        val trustSystemWithCustomCa: Boolean,
         val proxyKey: String,
         val authUser: String,
         val authPassword: String,
@@ -124,13 +125,14 @@ class DbHttpClientProvider(
                 trustMode = cfg.trustMode,
                 pins = cfg.pins,
                 caPem = cfg.caPem,
+                trustSystemWithCustomCa = settings.customCaWithSystem,
                 proxyKey = proxyKey,
                 authUser = cfg.basicAuthUser,
                 authPassword = cfg.basicAuthPassword,
             )
 
             cache.getOrPut(key) {
-                buildClient(cfg, baseClient)
+                buildClient(cfg, baseClient, settings.customCaWithSystem)
             }
         } catch (e: ClientConfigurationException) {
             throw e
@@ -223,7 +225,11 @@ class DbHttpClientProvider(
             .build()
     }
 
-    private fun buildClient(cfg: RepoConfig, baseClient: OkHttpClient): OkHttpClient {
+    private fun buildClient(
+        cfg: RepoConfig,
+        baseClient: OkHttpClient,
+        trustSystemWithCustomCa: Boolean,
+    ): OkHttpClient {
         val url = cfg.baseUrl.toHttpUrlOrNull()
             ?: return baseClient
 
@@ -274,7 +280,17 @@ class DbHttpClientProvider(
                 if (!url.isHttps) {
                     throw TrustPolicyException("CustomCA mode requires HTTPS: ${cfg.baseUrl}")
                 }
-                val trust = buildTrustFromPem(cfg.caPem)
+                val trust = buildTrustFromPem(cfg.caPem, includeSystemRoots = trustSystemWithCustomCa)
+                baseClient.newBuilder()
+                    .sslSocketFactory(trust.first, trust.second)
+                    .build()
+            }
+
+            "systempluscustomca" -> {
+                if (!url.isHttps) {
+                    throw TrustPolicyException("SystemPlusCustomCA mode requires HTTPS: ${cfg.baseUrl}")
+                }
+                val trust = buildTrustFromPem(cfg.caPem, includeSystemRoots = true)
                 baseClient.newBuilder()
                     .sslSocketFactory(trust.first, trust.second)
                     .build()
@@ -355,40 +371,54 @@ class DbHttpClientProvider(
         val pattern = "^sha256/[A-Za-z0-9+/]{43}=$".toRegex()
         return pattern.matches(pin)
     }
+}
 
-    /**
-     * Builds an SSLSocketFactory + X509TrustManager from a PEM (single or multi certs).
-     */
-    private fun buildTrustFromPem(pem: String): Pair<SSLSocketFactory, X509TrustManager> {
-        val cf = CertificateFactory.getInstance("X.509")
-        val ks = KeyStore.getInstance(KeyStore.getDefaultType())
-        ks.load(null, null)
+/**
+ * Builds an SSLSocketFactory + X509TrustManager from a PEM (single or multi certs).
+ * With [includeSystemRoots], platform trust anchors are kept and the custom CA(s)
+ * are added on top of them; otherwise only the supplied PEM certs are trusted.
+ */
+internal fun buildTrustFromPem(
+    pem: String,
+    includeSystemRoots: Boolean = false,
+): Pair<SSLSocketFactory, X509TrustManager> {
+    val cf = CertificateFactory.getInstance("X.509")
+    val ks = KeyStore.getInstance(KeyStore.getDefaultType())
+    ks.load(null, null)
 
-        // Split by "-----END CERTIFICATE-----"
-        val blocks = pem.split("-----END CERTIFICATE-----")
-            .map { it.trim() }
-            .filter { it.contains("-----BEGIN CERTIFICATE-----") }
-            .map { "$it\n-----END CERTIFICATE-----\n" }
+    // Split by "-----END CERTIFICATE-----"
+    val blocks = pem.split("-----END CERTIFICATE-----")
+        .map { it.trim() }
+        .filter { it.contains("-----BEGIN CERTIFICATE-----") }
+        .map { "$it\n-----END CERTIFICATE-----\n" }
 
-        if (blocks.isEmpty()) {
-            throw IllegalArgumentException("CustomCA PEM is empty or invalid")
-        }
-
-        var idx = 0
-        for (block in blocks) {
-            val cert = cf.generateCertificate(block.byteInputStream())
-            ks.setCertificateEntry("ca_${idx++}", cert)
-        }
-
-        val tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm())
-        tmf.init(ks)
-        val tms = tmf.trustManagers
-        val x509 = tms.firstOrNull { it is X509TrustManager } as? X509TrustManager
-            ?: throw IllegalStateException("No X509TrustManager from custom CA")
-
-        val ctx = SSLContext.getInstance("TLS")
-        ctx.init(null, arrayOf(x509), SecureRandom())
-
-        return Pair(ctx.socketFactory, x509)
+    if (blocks.isEmpty()) {
+        throw IllegalArgumentException("CustomCA PEM is empty or invalid")
     }
+
+    val defaultAlgorithm = TrustManagerFactory.getDefaultAlgorithm()
+    if (includeSystemRoots) {
+        val systemTmf = TrustManagerFactory.getInstance(defaultAlgorithm)
+        systemTmf.init(null as KeyStore?)
+        systemTmf.trustManagers
+            .filterIsInstance<X509TrustManager>()
+            .flatMap { it.acceptedIssuers.toList() }
+            .forEachIndexed { i, cert -> ks.setCertificateEntry("system_$i", cert) }
+    }
+
+    var idx = 0
+    for (block in blocks) {
+        val cert = cf.generateCertificate(block.byteInputStream())
+        ks.setCertificateEntry("ca_${idx++}", cert)
+    }
+
+    val tmf = TrustManagerFactory.getInstance(defaultAlgorithm)
+    tmf.init(ks)
+    val x509 = tmf.trustManagers.filterIsInstance<X509TrustManager>().firstOrNull()
+        ?: throw IllegalStateException("No X509TrustManager from custom CA")
+
+    val ctx = SSLContext.getInstance("TLS")
+    ctx.init(null, arrayOf(x509), SecureRandom())
+
+    return Pair(ctx.socketFactory, x509)
 }

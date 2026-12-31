@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Az IzzyOnDroid reprodukálható build jelvényeinek megjelenítése</string>
     <string name="setting_fail_on_trust_errors">Hiba megbízhatatlansági problémánál</string>
     <string name="setting_fail_on_trust_errors_desc">Szigorú SSL/TLS-ellenőrzés</string>
+    <string name="setting_custom_ca_with_system">Rendszer-CA-k megbízhatósága egyéni CA mellett</string>
+    <string name="setting_custom_ca_with_system_desc">Rendszer-CA-k megbízhatósága akkor is, ha egy tároló egyéni CA-t használ</string>
     <string name="setting_use_proxy">Proxyszerver használata</string>
     <string name="setting_use_proxy_desc">A kapcsolatok átirányítása proxyszerveren keresztül</string>
     <string name="setting_proxy_url">Proxyszerver URL-je</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Rögzített tanúsítványok</string>
     <string name="trust_custom_ca">Egyéni CA</string>
     <string name="trust_insecure_http">Nem biztonságos HTTP engedélyezése</string>
+    <string name="trust_system_plus_custom_ca">Rendszer + egyéni CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

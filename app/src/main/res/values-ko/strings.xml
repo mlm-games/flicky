@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">IzzyOnDroid의 재현 가능한 빌드 배지 표시</string>
     <string name="setting_fail_on_trust_errors">신뢰 오류 시 실패</string>
     <string name="setting_fail_on_trust_errors_desc">엄격한 SSL/TLS 검증</string>
+    <string name="setting_custom_ca_with_system">시스템 CA와 사용자 지정 CA를 함께 신뢰</string>
+    <string name="setting_custom_ca_with_system_desc">저장소가 사용자 지정 CA를 사용할 때 시스템 CA도 신뢰</string>
     <string name="setting_use_proxy">프록시 사용</string>
     <string name="setting_use_proxy_desc">프록시를 통해 연결 우회</string>
     <string name="setting_proxy_url">프록시 URL</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">고정된 인증서</string>
     <string name="trust_custom_ca">사용자 지정 CA</string>
     <string name="trust_insecure_http">안전하지 않은 HTTP 허용</string>
+    <string name="trust_system_plus_custom_ca">시스템 + 사용자 지정 CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

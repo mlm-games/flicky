@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">顯示來自 IzzyOnDroid 的可重現建置徽章</string>
     <string name="setting_fail_on_trust_errors">遇到信任錯誤時失敗</string>
     <string name="setting_fail_on_trust_errors_desc">嚴格的 SSL/TLS 驗證</string>
+    <string name="setting_custom_ca_with_system">同時信任系統 CA 與自訂 CA</string>
+    <string name="setting_custom_ca_with_system_desc">當儲存庫使用自訂 CA 時，也信任系統 CA</string>
     <string name="setting_use_proxy">使用 Proxy</string>
     <string name="setting_use_proxy_desc">透過 Proxy 路由連線</string>
     <string name="setting_proxy_url">Proxy 網址</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">已釘選的憑證</string>
     <string name="trust_custom_ca">自訂 CA</string>
     <string name="trust_insecure_http">允許不安全的 HTTP</string>
+    <string name="trust_system_plus_custom_ca">系統 + 自訂 CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

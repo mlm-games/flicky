@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Mostra i badge delle build riproducibili di IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Interrompi in caso di errori di attendibilità</string>
     <string name="setting_fail_on_trust_errors_desc">Verifica rigorosa SSL/TLS</string>
+    <string name="setting_custom_ca_with_system">Considera attendibili le CA di sistema insieme a una CA personalizzata</string>
+    <string name="setting_custom_ca_with_system_desc">Considera attendibili anche le CA di sistema quando un repository usa una CA personalizzata</string>
     <string name="setting_use_proxy">Usa proxy</string>
     <string name="setting_use_proxy_desc">Instrada le connessioni tramite un proxy</string>
     <string name="setting_proxy_url">URL del proxy</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Certificati bloccati</string>
     <string name="trust_custom_ca">CA personalizzata</string>
     <string name="trust_insecure_http">Consenti HTTP non sicuro</string>
+    <string name="trust_system_plus_custom_ca">Sistema + CA personalizzata</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">显示来自 IzzyOnDroid 的可复现构建徽章</string>
     <string name="setting_fail_on_trust_errors">遇到信任错误时失败</string>
     <string name="setting_fail_on_trust_errors_desc">严格的 SSL/TLS 验证</string>
+    <string name="setting_custom_ca_with_system">同时信任系统 CA 与自定义 CA</string>
+    <string name="setting_custom_ca_with_system_desc">当仓库使用自定义 CA 时，也信任系统 CA</string>
     <string name="setting_use_proxy">使用代理</string>
     <string name="setting_use_proxy_desc">通过代理转发连接</string>
     <string name="setting_proxy_url">代理 URL</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">已固定的证书</string>
     <string name="trust_custom_ca">自定义 CA</string>
     <string name="trust_insecure_http">允许不安全的 HTTP</string>
+    <string name="trust_system_plus_custom_ca">系统 + 自定义 CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

@@ -492,9 +492,10 @@ private fun RepoConfigCard(
 
                 Spacer(Modifier.height(6.dp))
 
-                val trustModes = listOf("HttpsOnly", "Pinned", "CustomCA", "InsecureHttp")
+                val trustModes = listOf("HttpsOnly", "Pinned", "CustomCA", "InsecureHttp", "SystemPlusCustomCA")
                 val trustIdx = trustModes.indexOf(localConfig.trustMode).coerceAtLeast(0)
-                val trustLabels = stringProvider.getStringArray(R.array.setting_trust_mode_options)
+                val trustLabels = stringProvider.getStringArray(R.array.setting_trust_mode_options).toList() +
+                    stringResource(R.string.trust_system_plus_custom_ca)
 
                 ExposedDropdownMenuBox(
                     expanded = openTrust,
@@ -552,7 +553,7 @@ private fun RepoConfigCard(
                         )
                     }
 
-                    "CustomCA" -> {
+                    "CustomCA", "SystemPlusCustomCA" -> {
                         Spacer(Modifier.height(8.dp))
                         OutlinedTextField(
                             value = config.caPem,

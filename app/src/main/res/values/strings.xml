@@ -338,6 +338,8 @@
     <string name="setting_show_reproducible_desc">Display reproducible build badges from IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Fail on trust errors</string>
     <string name="setting_fail_on_trust_errors_desc">Strict SSL/TLS verification</string>
+    <string name="setting_custom_ca_with_system">Trust system CAs with custom CA</string>
+    <string name="setting_custom_ca_with_system_desc">Also trust system CAs when a repository uses a custom CA</string>
     <string name="setting_use_proxy">Use proxy</string>
     <string name="setting_use_proxy_desc">Route connections through a proxy</string>
     <string name="setting_proxy_url">Proxy URL</string>
@@ -350,6 +352,7 @@
     <string name="trust_pinned">Pinned certificates</string>
     <string name="trust_custom_ca">Custom CA</string>
     <string name="trust_insecure_http">Allow insecure HTTP</string>
+    <string name="trust_system_plus_custom_ca">System + Custom CA</string>
 
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>

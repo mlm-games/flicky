@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Tampilkan lencana build yang dapat direproduksi dari IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Gagal saat terjadi kesalahan kepercayaan</string>
     <string name="setting_fail_on_trust_errors_desc">Verifikasi SSL/TLS ketat</string>
+    <string name="setting_custom_ca_with_system">Percayai CA sistem bersama CA kustom</string>
+    <string name="setting_custom_ca_with_system_desc">Juga percayai CA sistem saat repositori menggunakan CA kustom</string>
     <string name="setting_use_proxy">Gunakan proksi</string>
     <string name="setting_use_proxy_desc">Arahkan koneksi melalui proksi</string>
     <string name="setting_proxy_url">URL proksi</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Sertifikat yang dikunci</string>
     <string name="trust_custom_ca">CA khusus</string>
     <string name="trust_insecure_http">Izinkan HTTP tidak aman</string>
+    <string name="trust_system_plus_custom_ca">Sistem + CA Kustom</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

@@ -531,7 +531,8 @@ class Installer(
                 val filteredBases = when {
                     trustMode.equals("HttpsOnly", true) ||
                             trustMode.equals("Pinned", true) ||
-                            trustMode.equals("CustomCA", true) -> (listOf(normalize(dlBase)) + basesRaw)
+                            trustMode.equals("CustomCA", true) ||
+                            trustMode.equals("SystemPlusCustomCA", true) -> (listOf(normalize(dlBase)) + basesRaw)
                         .distinct()
                         .filter { it.startsWith("https://") || (policy.includeOnion && it.contains(".onion")) }
                     else -> (listOf(normalize(dlBase)) + basesRaw).distinct()
@@ -550,7 +551,8 @@ class Installer(
         val filteredBases = when {
             trustMode.equals("HttpsOnly", true) ||
                     trustMode.equals("Pinned", true) ||
-                    trustMode.equals("CustomCA", true) -> (listOf(normalize(dlBase)) + basesRaw)
+                    trustMode.equals("CustomCA", true) ||
+                    trustMode.equals("SystemPlusCustomCA", true) -> (listOf(normalize(dlBase)) + basesRaw)
                 .distinct()
                 .filter { it.startsWith("https://") || (policy.includeOnion && it.contains(".onion")) }
             else -> (listOf(normalize(dlBase)) + basesRaw).distinct()
@@ -633,6 +635,7 @@ class Installer(
                 req.hasBasicAuth ||
                 req.trustMode.equals("Pinned", true) ||
                 req.trustMode.equals("CustomCA", true) ||
+                req.trustMode.equals("SystemPlusCustomCA", true) ||
                 req.trustMode.equals("InsecureHttp", true)
 
         if (req.hasBasicAuth) {
@@ -649,7 +652,7 @@ class Installer(
                     if (proxyEnabled || failOnTrustErrors) throw e
                     defaultStreamingClient()
                 }
-                DebugLog.log("Downloader", "Pinned/CustomCA: streaming for $url (strict=$failOnTrustErrors)")
+                DebugLog.log("Downloader", "Pinned/CustomCA/SystemPlusCustomCA: streaming for $url (strict=$failOnTrustErrors)")
                 val ok = streamWithOkHttp(
                     client = client, url = url, dest = out, userAgent = userAgent, referer = req.repoBase,
                     expectedSize = req.size, packageName = req.packageName,

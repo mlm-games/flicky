@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">نمایش نشان‌های ساخت‌های تکرارپذیر از IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">شکست در خطاهای اعتماد</string>
     <string name="setting_fail_on_trust_errors_desc">اعتبارسنجی سخت‌گیرانهٔ SSL/TLS</string>
+    <string name="setting_custom_ca_with_system">اعتماد به CAهای سیستم همراه با CA سفارشی</string>
+    <string name="setting_custom_ca_with_system_desc">همچنین اعتماد به CAهای سیستم هنگامی که یک مخزن از CA سفارشی استفاده می‌کند</string>
     <string name="setting_use_proxy">استفاده از پراکسی</string>
     <string name="setting_use_proxy_desc">هدایت اتصالات از طریق پراکسی</string>
     <string name="setting_proxy_url">نشانی پراکسی</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">گواهی‌های سنجاق‌شده</string>
     <string name="trust_custom_ca">مرجع صدور گواهی سفارشی</string>
     <string name="trust_insecure_http">اجازهٔ HTTP ناامن</string>
+    <string name="trust_system_plus_custom_ca">سیستم + CA سفارشی</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

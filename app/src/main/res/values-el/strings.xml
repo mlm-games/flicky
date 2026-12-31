@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Εμφάνιση σημάτων αναπαραγωγίμων builds από το IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Αποτυχία σε σφάλματα εμπιστοσύνης</string>
     <string name="setting_fail_on_trust_errors_desc">Αυστηρή επαλήθευση SSL/TLS</string>
+    <string name="setting_custom_ca_with_system">Εμπιστοσύνη σε πιστοποιητικά συστήματος μαζί με προσαρμοσμένο CA</string>
+    <string name="setting_custom_ca_with_system_desc">Εμπιστοσύνη και στα πιστοποιητικά συστήματος όταν ένα αποθετήριο χρησιμοποιεί προσαρμοσμένο CA</string>
     <string name="setting_use_proxy">Χρήση proxy</string>
     <string name="setting_use_proxy_desc">Δροματολόγηση συνδέσεων μέσω proxy</string>
     <string name="setting_proxy_url">URL του proxy</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Καρφιτσωμένα πιστοποιητικά</string>
     <string name="trust_custom_ca">Προσαρμοσμένο CA</string>
     <string name="trust_insecure_http">Επιτρέψτε μη ασφαλές HTTP</string>
+    <string name="trust_system_plus_custom_ca">Σύστημα + Προσαρμοσμένο CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

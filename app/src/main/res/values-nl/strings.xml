@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Badges voor reproduceerbare builds van IzzyOnDroid tonen</string>
     <string name="setting_fail_on_trust_errors">Mislukken bij vertrouwsfouten</string>
     <string name="setting_fail_on_trust_errors_desc">Strikte SSL/TLS-verificatie</string>
+    <string name="setting_custom_ca_with_system">Vertrouw systeem-CA\'s samen met een aangepaste CA</string>
+    <string name="setting_custom_ca_with_system_desc">Vertrouw ook systeem-CA\'s wanneer een repository een aangepaste CA gebruikt</string>
     <string name="setting_use_proxy">Proxy gebruiken</string>
     <string name="setting_use_proxy_desc">Verbindingen via een proxy routeren</string>
     <string name="setting_proxy_url">Proxy-URL</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Vastgezette certificaten</string>
     <string name="trust_custom_ca">Aangepast CA</string>
     <string name="trust_insecure_http">Onveilige HTTP toestaan</string>
+    <string name="trust_system_plus_custom_ca">Systeem + aangepaste CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

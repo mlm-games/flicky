@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">IzzyOnDroid\'den gelen yeniden üretilebilir derleme rozetlerini göster</string>
     <string name="setting_fail_on_trust_errors">Güven hatalarında başarısız ol</string>
     <string name="setting_fail_on_trust_errors_desc">Katı SSL/TLS doğrulaması</string>
+    <string name="setting_custom_ca_with_system">Sistem CA\'larına özel CA ile birlikte güven</string>
+    <string name="setting_custom_ca_with_system_desc">Bir depo özel CA kullanırken sistem CA\'larına da güven</string>
     <string name="setting_use_proxy">Proxy kullan</string>
     <string name="setting_use_proxy_desc">Bağlantıları bir proxy üzerinden yönlendir</string>
     <string name="setting_proxy_url">Proxy URL\'si</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Sabitlenmiş sertifikalar</string>
     <string name="trust_custom_ca">Özel CA</string>
     <string name="trust_insecure_http">Güvenli olmayan HTTP\'ye izin ver</string>
+    <string name="trust_system_plus_custom_ca">Sistem + Özel CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Mostrar las insignias de compilaciones reproducibles de IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Fallar ante errores de confianza</string>
     <string name="setting_fail_on_trust_errors_desc">Verificación estricta de SSL/TLS</string>
+    <string name="setting_custom_ca_with_system">Confiar en las CA del sistema junto con una CA personalizada</string>
+    <string name="setting_custom_ca_with_system_desc">Confiar también en las CA del sistema cuando un repositorio usa una CA personalizada</string>
     <string name="setting_use_proxy">Usar proxy</string>
     <string name="setting_use_proxy_desc">Enviar las conexiones a través de un proxy</string>
     <string name="setting_proxy_url">URL del proxy</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Certificados fijados</string>
     <string name="trust_custom_ca">CA personalizada</string>
     <string name="trust_insecure_http">Permitir HTTP no seguro</string>
+    <string name="trust_system_plus_custom_ca">Sistema + CA personalizada</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

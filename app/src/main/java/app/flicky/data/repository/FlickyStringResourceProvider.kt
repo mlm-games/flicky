@@ -23,6 +23,7 @@ private val settingsResources: Map<String, Int> = mapOf(
     FlickySettingsKeys.CATEGORY_SYNC to R.string.category_sync,
     FlickySettingsKeys.SETTING_AUTO_UPDATE to R.string.setting_auto_update,
     FlickySettingsKeys.SETTING_CLEAR_CACHE to R.string.setting_clear_cache,
+    FlickySettingsKeys.SETTING_CUSTOM_CA_WITH_SYSTEM to R.string.setting_custom_ca_with_system,
     FlickySettingsKeys.SETTING_DEFAULT_SORT to R.string.setting_default_sort,
     FlickySettingsKeys.SETTING_DIFFERENTIAL_SYNC to R.string.setting_differential_sync,
     FlickySettingsKeys.SETTING_DYNAMIC_COLORS to R.string.setting_dynamic_colors,
@@ -48,6 +49,8 @@ private val settingsResources: Map<String, Int> = mapOf(
     FlickySettingsKeys.SETTING_WIFI_ONLY to R.string.setting_wifi_only,
     FlickySettingsKeys.SETTING_AUTO_UPDATE_DESCRIPTION to R.string.setting_auto_update_desc,
     FlickySettingsKeys.SETTING_CLEAR_CACHE_DESCRIPTION to R.string.setting_clear_cache_desc,
+    FlickySettingsKeys.SETTING_CUSTOM_CA_WITH_SYSTEM_DESCRIPTION to
+        R.string.setting_custom_ca_with_system_desc,
     FlickySettingsKeys.SETTING_DEFAULT_SORT_DESCRIPTION to R.string.setting_default_sort_desc,
     FlickySettingsKeys.SETTING_DIFFERENTIAL_SYNC_DESCRIPTION to R.string.setting_differential_sync_desc,
     FlickySettingsKeys.SETTING_DYNAMIC_COLORS_DESCRIPTION to R.string.setting_dynamic_colors_desc,

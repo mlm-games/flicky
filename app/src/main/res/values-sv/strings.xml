@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Visa märken för reproducerbara byggen från IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Misslyckas vid förtroendefel</string>
     <string name="setting_fail_on_trust_errors_desc">Strikt SSL/TLS-verifiering</string>
+    <string name="setting_custom_ca_with_system">Lita på systemets CA:t tillsammans med en anpassad CA</string>
+    <string name="setting_custom_ca_with_system_desc">Lita även på systemets CA:t när ett arkiv använder en anpassad CA</string>
     <string name="setting_use_proxy">Använd proxy</string>
     <string name="setting_use_proxy_desc">Dirigera anslutningar via en proxy</string>
     <string name="setting_proxy_url">Proxy-URL</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Fästa certifikat</string>
     <string name="trust_custom_ca">Eget CA</string>
     <string name="trust_insecure_http">Tillåt osäker HTTP</string>
+    <string name="trust_system_plus_custom_ca">System + anpassad CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

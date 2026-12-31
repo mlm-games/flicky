@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Hiện huy hiệu bản dựng tái lập được từ IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Thất bại khi gặp lỗi tin cậy</string>
     <string name="setting_fail_on_trust_errors_desc">Xác minh SSL/TLS nghiêm ngặt</string>
+    <string name="setting_custom_ca_with_system">Tin cậy CA hệ thống cùng với CA tùy chỉnh</string>
+    <string name="setting_custom_ca_with_system_desc">Cũng tin cậy CA hệ thống khi kho lưu trữ dùng CA tùy chỉnh</string>
     <string name="setting_use_proxy">Dùng proxy</string>
     <string name="setting_use_proxy_desc">Định tuyến kết nối qua proxy</string>
     <string name="setting_proxy_url">URL proxy</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Chứng thư đã ghim</string>
     <string name="trust_custom_ca">CA tuỳ chỉnh</string>
     <string name="trust_insecure_http">Cho phép HTTP không an toàn</string>
+    <string name="trust_system_plus_custom_ca">Hệ thống + CA tùy chỉnh</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

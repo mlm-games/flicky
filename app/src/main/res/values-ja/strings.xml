@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">IzzyOnDroid の再現可能なビルドのバッジを表示</string>
     <string name="setting_fail_on_trust_errors">信頼性のエラーで失敗</string>
     <string name="setting_fail_on_trust_errors_desc">厳格な SSL/TLS 検証</string>
+    <string name="setting_custom_ca_with_system">システムのCAとカスタムCAを両方信頼する</string>
+    <string name="setting_custom_ca_with_system_desc">リポジトリがカスタムCAを使用する場合もシステムのCAを信頼する</string>
     <string name="setting_use_proxy">プロキシを使用</string>
     <string name="setting_use_proxy_desc">プロキシ経由で接続をルーティング</string>
     <string name="setting_proxy_url">プロキシ URL</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">固定した証明書</string>
     <string name="trust_custom_ca">カスタム CA</string>
     <string name="trust_insecure_http">安全でない HTTP を許可</string>
+    <string name="trust_system_plus_custom_ca">システム + カスタムCA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

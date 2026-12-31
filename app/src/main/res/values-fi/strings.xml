@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Näytä IzzyOnDroidin toistettavien rakenteiden tunnukset</string>
     <string name="setting_fail_on_trust_errors">Epäonnistu luottamusvirheissä</string>
     <string name="setting_fail_on_trust_errors_desc">Strict SSL/TLS-varmennus</string>
+    <string name="setting_custom_ca_with_system">Luota järjestelmän CA-varmennepalveluihin oman CA:n lisäksi</string>
+    <string name="setting_custom_ca_with_system_desc">Luota myös järjestelmän CA:ihin, kun tietovarasto käyttää omaa CA:ta</string>
     <string name="setting_use_proxy">Käytä välityspalvelinta</string>
     <string name="setting_use_proxy_desc">Reititä yhteydet välityspalvelimen kautta</string>
     <string name="setting_proxy_url">Välityspalvelimen URL</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Kiinnitetyt varmenteet</string>
     <string name="trust_custom_ca">Oma CA</string>
     <string name="trust_insecure_http">Salli turvaton HTTP</string>
+    <string name="trust_system_plus_custom_ca">Järjestelmä + oma CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

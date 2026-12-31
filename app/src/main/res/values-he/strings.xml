@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">הצגת תגי הבנייה הניתנת לשחזור מ-IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">כשל בשגיאות אמון</string>
     <string name="setting_fail_on_trust_errors_desc">אימות SSL/TLS קפדני</string>
+    <string name="setting_custom_ca_with_system">אמון ברשויות המערכת יחד עם CA מותאם אישית</string>
+    <string name="setting_custom_ca_with_system_desc">אמון גם ברשויות המערכת כאשר מאגר משתמש ב-CA מותאם אישית</string>
     <string name="setting_use_proxy">שימוש בפרוקסי</string>
     <string name="setting_use_proxy_desc">ניתוב חיבורים דרך פרוקסי</string>
     <string name="setting_proxy_url">כתובת הפרוקסי</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">אישורים נעוצים</string>
     <string name="trust_custom_ca">CA מותאם</string>
     <string name="trust_insecure_http">אפשר HTTP לא מאובטח</string>
+    <string name="trust_system_plus_custom_ca">מערכת + CA מותאם אישית</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

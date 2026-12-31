@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Prikaži oznake ponovljivih izrada s IzzyOnDroida</string>
     <string name="setting_fail_on_trust_errors">Neuspjedi kod pogrešaka pouzdanosti</string>
     <string name="setting_fail_on_trust_errors_desc">Stroga SSL/TLS provjera</string>
+    <string name="setting_custom_ca_with_system">Vjeruj sistemskim CA uz vlastiti CA</string>
+    <string name="setting_custom_ca_with_system_desc">Vjeruj i sistemskim CA kad repozitorij koristi vlastiti CA</string>
     <string name="setting_use_proxy">Koristi proxy</string>
     <string name="setting_use_proxy_desc">Usmjeri veze putem proxyja</string>
     <string name="setting_proxy_url">Proxy URL</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Pinovani certifikati</string>
     <string name="trust_custom_ca">Vlastiti CA</string>
     <string name="trust_insecure_http">Dopusti nesiguran HTTP</string>
+    <string name="trust_system_plus_custom_ca">Sustav + vlastiti CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

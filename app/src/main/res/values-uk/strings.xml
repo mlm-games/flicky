@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Показувати значки відтворюваних збірок від IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Помилка при проблемах довіри</string>
     <string name="setting_fail_on_trust_errors_desc">Сувора перевірка SSL/TLS</string>
+    <string name="setting_custom_ca_with_system">Довіряти системним CA разом із користувацьким CA</string>
+    <string name="setting_custom_ca_with_system_desc">Також довіряти системним CA, якщо репозиторій використовує користувацький CA</string>
     <string name="setting_use_proxy">Використовувати проксі</string>
     <string name="setting_use_proxy_desc">Спрямовувати з\'єднання через проксі</string>
     <string name="setting_proxy_url">URL проксі</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Закріплені сертифікати</string>
     <string name="trust_custom_ca">Власний CA</string>
     <string name="trust_insecure_http">Дозволити небезпечний HTTP</string>
+    <string name="trust_system_plus_custom_ca">Система + користувацький CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>

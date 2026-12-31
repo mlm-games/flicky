@@ -260,6 +260,8 @@
     <string name="setting_show_reproducible_desc">Zobrazit odznaky reprodukovatelných sestavení z IzzyOnDroid</string>
     <string name="setting_fail_on_trust_errors">Selhat při chybách důvěry</string>
     <string name="setting_fail_on_trust_errors_desc">Přísné ověření SSL/TLS</string>
+    <string name="setting_custom_ca_with_system">Důvěřovat systémovým CA spolu s vlastním CA</string>
+    <string name="setting_custom_ca_with_system_desc">Důvěřovat také systémovým CA, když repozitář používá vlastní CA</string>
     <string name="setting_use_proxy">Použít proxy</string>
     <string name="setting_use_proxy_desc">Směrovat připojení přes proxy</string>
     <string name="setting_proxy_url">URL proxy</string>
@@ -272,6 +274,7 @@
     <string name="trust_pinned">Připnuté certifikáty</string>
     <string name="trust_custom_ca">Vlastní CA</string>
     <string name="trust_insecure_http">Povolit nezabezpečené HTTP</string>
+    <string name="trust_system_plus_custom_ca">Systém + vlastní CA</string>
     <string-array name="setting_theme_options">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>
